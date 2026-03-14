@@ -1,0 +1,4 @@
+*/**/bin
+*/**/obj
+*/**/*.env
+DotAgent.gRPC/user-data

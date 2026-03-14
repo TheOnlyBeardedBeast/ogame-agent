@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+option csharp_namespace = "DotAgent.gRPC.Infrastructure.Grpc.Protos";
+
+package machine;
+
+// AI Agent service for machine control
+service MachineChat {
+  // Send a single message and receive a response
+  rpc SendMessage (ChatRequest) returns (stream ChatResponse);
+  
+  // Stream agent output
+  rpc StreamAgent (google.protobuf.Empty) returns (stream AgentStreamMessage);
+}
+
+// Request message for sending to the agent
+message ChatRequest {
+  string message = 1;          // Optional conversation ID for context
+  map<string, string> metadata = 2; // Additional metadata (settings, parameters)
+}
+
+// Response message from the agent
+message ChatResponse {
+  string response = 1;          // The agent's response
+  repeated string suggestions = 2; // Optional follow-up suggestions
+  int32 confidence_score = 3;   // Confidence level (0-100)
+}
+
+// Stream message from agent
+message AgentStreamMessage {
+  string content = 1;           // Streamed text content from the agent
+  int64 timestamp = 2;          // Unix timestamp in milliseconds
+}
